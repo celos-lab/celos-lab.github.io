@@ -62,6 +62,7 @@
   name: { en: Yeonsuk Lee }
   course: { en: M.S. Student (Incoming), ko: 석사과정 (입학예정) }
   topics: []
+  photo: yeonsuk-lee
 - id: dakyeom-lee
   order: 8
   role: undergrad
@@ -74,6 +75,8 @@
   name: { en: Doyoon Lee }
   course: { en: Undergraduate Researcher, ko: 학부연구생 }
   topics: []
+  photo: doyoon-lee
+  photoPos: center 35%
 - id: heeseong-shin
   order: 10
   role: undergrad

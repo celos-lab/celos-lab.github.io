@@ -1,5 +1,5 @@
 # Awards, newest first. Source: Notion Awards DB (39ef9b28fd3e80df92c4c6d3025b1c42).
-# winners: one representative recipient in Korean, shown small under the card (PI decision 2026-12-02).
+# winners: one representative recipient in Korean, appended to titleKo in gray as ", 수상-이름" (PI decision 2026-12-02).
 # image: file name in public/media/awards/ (WebP, the first photo on the Notion page).
 - id: iros-2025-wlr
   order: 1

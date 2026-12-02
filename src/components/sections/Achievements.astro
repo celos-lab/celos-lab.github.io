@@ -129,9 +129,8 @@ const stats = [
           <p class="font-mono text-[0.75rem] text-accent-deep">{a.data.year}</p>
           <p class="mt-0.5 text-xs font-medium leading-snug">
             <span set:html={rich(a.data.title)} />
-            {a.data.titleKo && <span lang="ko" class="text-[0.75rem] font-normal text-muted"> - {a.data.titleKo}</span>}
+            {a.data.titleKo && <span lang="ko" class="text-[0.75rem] font-normal text-muted"> - {a.data.titleKo}{a.data.winners && `, 수상-${a.data.winners}`}</span>}
           </p>
-          {a.data.winners && <p lang="ko" class="mt-1 text-[0.75rem] font-semibold text-accent-deep">수상: {a.data.winners}</p>}
         </div>
       </li>
     ))}

@@ -16,21 +16,28 @@
   titleKo: 제6회 해양플랜트 서비스산업 아이디어 경진대회 장려상 (선박해양플랜트연구소장상)
   winners: 이연석
   image: kriso
-- id: gyeonggi-ad-2026
+- id: hlfma-2026-sim
   order: 3
+  year: 2026
+  title: "**Encouragement Award**, **HL FMA** (Future Mobility Award) 2026 Autonomous Driving Competition (Simulation Category)"
+  titleKo: HL FMA 2026 자율주행 경진대회 시뮬레이션 부문 장려상
+  winners: 이연석
+  image: hlfma
+- id: gyeonggi-ad-2026
+  order: 4
   year: 2026
   title: "**Encouragement Award**, 2026 **Gyeonggi-do** Autonomous Driving Competition"
   titleKo: 2026 경기도 자율주행 경진대회 장려상
   image: gyeonggi
 - id: icros-2026-young
-  order: 4
+  order: 5
   year: 2026
   title: Outstanding Young Researcher Award, 41st ICROS Annual Conference (ICROS 2026)
   titleKo: 제41회 제어로봇시스템학회 학술대회 (ICROS 2026) 우수신진연구자상
   winners: 한승호
   image: icros
 - id: ikeee-2026-paper
-  order: 5
+  order: 6
   year: 2026
   title: Award for Outstanding Paper, 2026 IKEEE Summer Conference
   titleKo: 2026 한국전기전자학회 하계학술대회 우수논문상 (동상)

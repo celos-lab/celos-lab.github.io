@@ -19,7 +19,8 @@ const r = Astro.props.topic.data;
     </summary>
     <p lang="ko" class="mt-2 leading-relaxed" set:html={rich(r.summaryKo)} />
   </details>
-  <ol class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
+  <!-- Two clips: always 2 columns (no empty third slot). Three or more: 3 columns where wide enough. -->
+  <ol class={`mt-4 grid grid-cols-2 gap-3 ${r.demos.length === 2 ? '' : 'sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3'}`}>
     {r.demos.map((d, i) => (
       <li>
         <p class="mb-1.5 text-xs font-semibold leading-snug">{i + 1}. {d.caption}</p>

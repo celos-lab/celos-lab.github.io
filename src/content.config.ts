@@ -78,6 +78,7 @@ const awards = defineCollection({
     year: z.number(),
     title: z.string(),
     titleKo: z.string().optional(),
+    winners: z.string().optional(),
     image: z.string().optional(),
     imagePos: z.string().default('center'),
   }),

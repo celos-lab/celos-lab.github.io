@@ -8,7 +8,6 @@
   summaryKo: 우리 연구실은 **__최적제어 기반 자율 모빌리티__**를 연구합니다. 최적제어를 통해 __불확실함 속에서 여러 목표를 달성__합니다.
   demos:
     - { media: ad_outdoor, caption: "Stochastic MPC for outdoor autonomous driving & collision avoidance" }
-    - { media: ad_indoor, caption: "Indoor autonomous driving using sampling-based MPC" }
     - { media: mppi_superquadric, caption: "Precise collision avoidance using superquadric potential function" }
     # formation clip withheld: the source GIF shows a personal email watermark (decision pending)
 - id: reinforcement-learning

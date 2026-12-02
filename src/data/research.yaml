@@ -17,9 +17,8 @@
   summary: Our lab conducts research on **__reinforcement learning-based optimal control__**. We transfer real-world robots and mobile platforms into simulated environments to __enable autonomous operation even in complex terrains and obstacle-rich scenarios__.
   summaryKo: 우리 연구실은 **__강화학습과 디지털트윈__**을 연구합니다. 현실세계의 로봇과 모바일을 시뮬레이션 world에 옮기고, __복잡한 지형이나 장애물이 많은 상황에서도 자율적으로 움직일 수 있도록__ 반복적으로 강화학습을 적용합니다.
   demos:
-    - { media: wlr_iros2025, caption: "Wheeled-legged robot control using RL (Winner, WLR workshop competition, IROS 2025)" }
-    - { media: spider, caption: "Spider robot control in rough terrain (Diden Robotics)" }
-    - { media: mobile_manipulator, caption: "Mobile manipulator control" }
+    - { media: wlr_jump, caption: "Wheeled-legged robot jumping: reinforcement learning combined with a resilience algorithm" }
+    - { media: spider, caption: "Spider robot control in rough terrain: reinforcement learning combined with a potential function (Diden Robotics)" }
 - id: state-estimation
   order: 3
   title: State estimation using various sensors under uncertainty

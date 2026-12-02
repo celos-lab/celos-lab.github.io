@@ -1,6 +1,11 @@
 # Lab news, newest first. Source: Notion Lab News DB (dates are Notion created dates).
 # Wrap key words in **double asterisks**; they are shown in bold blue in the news table.
 # titleKo (optional) is shown under the English line, only where Korean adds information.
+- id: 2026-11-kriso-idea
+  date: 2026-11-20
+  tag: Achievement
+  title: Yeonsuk Lee received the **Encouragement Award** at the **6th Offshore Plant Service Industry Idea Competition** (KRISO, Ministry of Oceans and Fisheries)
+  titleKo: 제6회 해양플랜트 서비스산업 아이디어 경진대회 **장려상** 수상
 - id: 2026-10-national-scholarship
   date: 2026-10-16
   tag: Achievement

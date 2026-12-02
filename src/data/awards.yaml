@@ -7,20 +7,26 @@
   titleKo: IEEE IROS 2025 워크숍 국제 로보틱스 대회 우승 (휠-족형 로봇)
   image: iros
   imagePos: center 35%
-- id: gyeonggi-ad-2026
+- id: kriso-idea-2026
   order: 2
+  year: 2026
+  title: "**Encouragement Award**, 6th **Offshore Plant Service Industry Idea Competition** (KRISO, Ministry of Oceans and Fisheries)"
+  titleKo: 제6회 해양플랜트 서비스산업 아이디어 경진대회 장려상 (선박해양플랜트연구소장상)
+  image: kriso
+- id: gyeonggi-ad-2026
+  order: 3
   year: 2026
   title: "**Encouragement Award**, 2026 **Gyeonggi-do** Autonomous Driving Competition"
   titleKo: 2026 경기도 자율주행 경진대회 장려상
   image: gyeonggi
 - id: icros-2026-young
-  order: 3
+  order: 4
   year: 2026
   title: Outstanding Young Researcher Award, 41st ICROS Annual Conference (ICROS 2026)
   titleKo: 제41회 제어로봇시스템학회 학술대회 (ICROS 2026) 우수신진연구자상
   image: icros
 - id: ikeee-2026-paper
-  order: 4
+  order: 5
   year: 2026
   title: Award for Outstanding Paper, 2026 IKEEE Summer Conference
   titleKo: 2026 한국전기전자학회 하계학술대회 우수논문상

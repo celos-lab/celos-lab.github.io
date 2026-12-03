@@ -20,20 +20,20 @@
   group: international
   kind: journal
   year: 2026
-  status: Accepted
   authors: Choi, M., & Han, S.
   title: "RA-AEB: Risk-Aware Autonomous Emergency Braking for Collision Avoidance via a Risk Assessment Map"
   venue: International Journal of Control, Automation and Systems (IJCAS)
+  details: "DOI: 10.1007/s12555-026-00245-w"
   jcr: Q2, JCR Rank 38.8%
 - id: jang2026dob-eps
   order: 3
   group: international
   kind: journal
   year: 2026
-  status: Accepted
   authors: Jang, B., Han, S., & Kim, K.-S.
-  title: Disturbance Observer-based Cascaded Steering Control for Mitigating Torque Vibration in EPS Systems
+  title: Disturbance Observer-Based Cascaded Steering Control for Mitigating Torque Vibration in EPS Systems
   venue: International Journal of Control, Automation and Systems (IJCAS)
+  details: "DOI: 10.1007/s12555-026-00284-3"
   jcr: Q2, JCR Rank 38.8%
 - id: lee2026evolution
   order: 4

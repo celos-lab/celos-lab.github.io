@@ -5,7 +5,7 @@ import { t } from '../../i18n/ui';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 // Stacked logos (symbol over two text lines) need more height than one-line signatures to stay legible.
-const logoSize: Record<string, string> = { msit: 'max-h-10 sm:max-h-14' };
+const logoSize: Record<string, string> = { msit: 'max-h-10 sm:max-h-14', moe: 'max-h-10 sm:max-h-14' };
 ---
 
 <section id="projects" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">

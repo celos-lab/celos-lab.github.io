@@ -61,7 +61,7 @@ export const ui = {
   'projects.title': 'Ongoing projects',
   'projects.period': 'Period',
   'projects.name': 'Project name',
-  'projects.agency': 'Funded by',
+  'projects.agency': 'Funding',
   'partners.label': 'Academic Partners',
   'partners.domestic': 'Domestic',
   'partners.international': 'International',

@@ -93,6 +93,7 @@ const projects = defineCollection({
     titleKo: z.string(),
     agency: z.string(),
     agencyKo: z.string(),
+    logo: z.string().optional(),
   }),
 });
 

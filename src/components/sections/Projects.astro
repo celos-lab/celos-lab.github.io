@@ -4,8 +4,6 @@ import SectionHeading from '../SectionHeading.astro';
 import { t } from '../../i18n/ui';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-// Wordmark-only logos look heavier than ministry signatures at the same height, so they get a smaller cap.
-const logoSize: Record<string, string> = { keri: 'max-h-4 sm:max-h-6' };
 ---
 
 <section id="projects" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
@@ -33,7 +31,7 @@ const logoSize: Record<string, string> = { keri: 'max-h-4 sm:max-h-6' };
             </td>
             <td class="py-3 pr-3 pl-1 align-middle sm:px-4 sm:py-3.5">
               {p.data.logo
-                ? <img src={`/media/logos/${p.data.logo}.png`} alt={p.data.agency} title={`${p.data.agency} - ${p.data.agencyKo}`} class={`mx-auto w-auto max-w-full object-contain ${logoSize[p.data.logo] ?? 'max-h-6 sm:max-h-8'}`} loading="lazy" />
+                ? <img src={`/media/logos/${p.data.logo}.png`} alt={p.data.agency} title={`${p.data.agency} - ${p.data.agencyKo}`} class="mx-auto max-h-6 w-auto max-w-full object-contain sm:max-h-8 dark:rounded dark:bg-white dark:p-0.5" loading="lazy" />
                 : <span class="block text-center text-[0.7rem] font-semibold text-accent-deep sm:text-[0.75rem]">{p.data.agency}</span>}
             </td>
           </tr>

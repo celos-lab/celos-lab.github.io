@@ -39,7 +39,7 @@
       period: 03/2013 - 02/2019
       lines:
         - Mechanical Engineering
-        - { icon: hanyang, text: "Hanyang University, Seoul (Summa Cum Laude; 최우등졸업)" }
+        - { icon: hanyang, text: "Hanyang University, Seoul (Summa Cum Laude)" }
 - id: academic
   order: 2
   title: Academic Experiences

@@ -114,7 +114,7 @@ const cv = defineCollection({
               kind: z.enum(['image', 'video', 'youtube']),
               src: z.string(),
               alt: z.string(),
-              size: z.enum(['tiny', 'logo', 'small', 'wide']).default('small'),
+              size: z.enum(['tiny', 'mark', 'markLg', 'logo', 'small', 'wide']).default('small'),
             }),
           )
           .default([]),

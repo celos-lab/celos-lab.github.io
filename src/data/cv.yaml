@@ -34,22 +34,16 @@
       lines:
         - 위촉연구원, 카이스트 MSC연구실
         - Mechatronics, Systems and Control (MSC) Lab, KAIST, Daejeon
-      media:
-        - { kind: image, src: kaist_logo, alt: KAIST, size: mark }
     - title: M.S.
       period: 02/2019 - 02/2021
       lines:
         - "Mechanical Engineering (Advisor: Prof. Kyung-Soo Kim)"
         - Korea Advanced Institute of Science and Technology (KAIST), Daejeon
-      media:
-        - { kind: image, src: kaist_logo, alt: KAIST, size: mark }
     - title: B.S.
       period: 03/2013 - 02/2019
       lines:
         - Mechanical Engineering
         - Hanyang University, Seoul (Summa Cum Laude)
-      media:
-        - { kind: image, src: hanyang_logo, alt: Hanyang University, size: markLg }
 - id: academic
   order: 2
   title: Academic Experiences

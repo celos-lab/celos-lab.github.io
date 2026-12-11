@@ -40,7 +40,8 @@
   role: alumni
   name: { en: Ui Jin Han }
   course: { en: Undergraduate Researcher, ko: 학부연구생 }
-  note: 현대자동차 Hyundai Motor
+  note: 현대자동차
+  noteEn: Hyundai Motor
   topics: []
   photo: uijin-han
 - id: donggyun-woo

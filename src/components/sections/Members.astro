@@ -56,8 +56,8 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
     {alumni.length > 0 && (
       <>
         <h3 class="bar mt-8">{t('members.alumni')}</h3>
-        {/* Compact alumni chips (PI 2026-12-12); the affiliation stays on one line, so 4 per row on desktop leaves room for it. */}
-        <ul class="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+        {/* Compact alumni chips (PI 2026-12-12): affiliation in Korean, then English on its own unbroken line. */}
+        <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
           {alumni.map((m) => (
             <li class="block-dark flex items-center gap-2.5 p-2.5">
               {m.data.photo ? (
@@ -68,7 +68,8 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
               {/* Alumni show name and current affiliation only, not the role they held in the lab (PI decision 2026-12-12). */}
               <div class="min-w-0">
                 <p class="truncate font-semibold">{m.data.name.en}</p>
-                {m.data.note && <p class="text-xs font-semibold whitespace-nowrap text-accent-soft">{m.data.note}</p>}
+                {m.data.note && <p class="text-xs font-semibold text-accent-soft">{m.data.note}</p>}
+                {m.data.noteEn && <p class="text-xs font-semibold whitespace-nowrap text-accent-soft">{m.data.noteEn}</p>}
                 {m.data.topics.length > 0 && <p class="text-xs text-white/60">{m.data.topics.join(', ')}</p>}
               </div>
             </li>

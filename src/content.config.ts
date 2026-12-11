@@ -38,6 +38,7 @@ const members = defineCollection({
     photo: z.string().optional(),
     photoPos: z.string().default('center 15%'),
     note: z.string().optional(),
+    noteEn: z.string().optional(),
   }),
 });
 

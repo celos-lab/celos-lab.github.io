@@ -68,7 +68,7 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
               {/* Alumni show name and current affiliation only, not the role they held in the lab (PI decision 2026-12-12). */}
               <div class="min-w-0">
                 <p class="truncate text-sm font-semibold">{m.data.name.en}</p>
-                {m.data.note && <p class="truncate text-[0.7rem] font-semibold text-accent-soft sm:text-xs">{m.data.note}</p>}
+                {m.data.note && <p class="text-[0.7rem] leading-snug font-semibold text-accent-soft sm:text-xs">{m.data.note}</p>}
                 {m.data.topics.length > 0 && <p class="text-xs text-white/60">{m.data.topics.join(', ')}</p>}
               </div>
             </li>

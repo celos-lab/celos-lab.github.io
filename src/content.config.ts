@@ -20,7 +20,7 @@ const news = defineCollection({
   loader: file('src/data/news.yaml'),
   schema: z.object({
     date: z.coerce.date(),
-    tag: z.enum(['Achievement', 'Visit', 'New', 'Birth', 'Start']),
+    tag: z.enum(['Award', 'Grant', 'Visit', 'New', 'Birth', 'Start']),
     title: z.string(),
     titleKo: z.string().optional(),
   }),

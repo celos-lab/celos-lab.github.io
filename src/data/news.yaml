@@ -4,17 +4,17 @@
 # titleKo (optional) is shown under the English line, only where Korean adds information.
 - id: 2026-10-national-scholarship
   date: 2026-10-16
-  tag: Achievement
+  tag: Award
   title: Doyoon Lee has been selected as a **National Science and Technology Scholarship** recipient, Ministry of Science and ICT
   titleKo: 과학기술정보통신부 **국가우수장학생(이공계)** 선정
 - id: 2026-08-nrf-core
   date: 2026-08-25
-  tag: Achievement
+  tag: Grant
   title: Selected for the **NRF Core Research Program (Basic Research B)**, Ministry of Science and ICT
   titleKo: 과학기술정보통신부 개인기초연구사업 **우수연구 핵심연구(기본B)** 선정
 - id: 2026-08-kiee-award
   date: 2026-08-22
-  tag: Achievement
+  tag: Award
   title: "[**IKEEE**] **Award for outstanding paper** (Doyoon Lee)"
   titleKo: "[**한국전기전자학회**] **우수논문상** 수상 (이도윤)"
 - id: 2026-07-umich-seminar
@@ -47,12 +47,12 @@
   title: "[**IIT**] Pranav Vishal Deshmukh has **joined CELOS**"
 - id: 2025-11-iros-wlr
   date: 2025-11-25
-  tag: Achievement
+  tag: Award
   title: CELOS Lab **wins the wheel-legged robot workshop competition** at **IROS 2025**
   titleKo: "**IROS 2025** **휠-족형 로봇 워크숍 대회 우승**"
 - id: 2025-11-scholarship
   date: 2025-11-25
-  tag: Achievement
+  tag: Award
   title: Doyoon Lee has been selected as a **scholarship recipient** (Hanyang Electronics, Information and Communication Alumni Scholarship)
   titleKo: 이도윤, **한양전자정보통신동문장학** 장학생 선정
 - id: 2025-10-imperial-seminar

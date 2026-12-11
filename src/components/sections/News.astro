@@ -7,11 +7,11 @@ import { rich } from '../../lib/emph';
 
 const news = (await getCollection('news')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const PREVIEW = 11;
-// Three tag colors only: red for achievements, blue for new members and starts, gray for the rest.
+// Three tag colors only: red for achievements (Award, Grant; short labels replaced 'Achievement', PI 2026-12-12), blue for new members and starts, gray for the rest.
 const red = 'bg-celos-red/10 text-celos-red';
 const blue = 'bg-accent/10 text-accent-deep';
 const gray = 'bg-slate-200/70 text-slate-600';
-const tagStyle: Record<string, string> = { Achievement: red, New: blue, Start: blue, Visit: gray, Birth: gray };
+const tagStyle: Record<string, string> = { Award: red, Grant: red, New: blue, Start: blue, Visit: gray, Birth: gray };
 ---
 
 <section id="news" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
@@ -34,7 +34,7 @@ const tagStyle: Record<string, string> = { Achievement: red, New: blue, Start: b
     <table class="rich rich-blue w-full min-w-[28rem] text-left text-sm">
       <thead class="bg-brand-black text-white">
         <tr>
-          <th scope="col" class="w-36 px-5 py-3 font-semibold">{t('news.tag')}</th>
+          <th scope="col" class="w-24 px-5 py-3 font-semibold">{t('news.tag')}</th>
           <th scope="col" class="px-5 py-3 font-semibold">{t('news.item')}</th>
         </tr>
       </thead>

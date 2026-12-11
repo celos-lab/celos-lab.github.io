@@ -56,10 +56,11 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
     {alumni.length > 0 && (
       <>
         <h3 class="bar mt-8">{t('members.alumni')}</h3>
-        {/* Compact alumni chips (PI 2026-12-12): affiliation in Korean, then English on its own unbroken line. */}
-        <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
+        {/* Compact alumni chips (PI 2026-12-12): affiliation in Korean, then English on its own unbroken line.
+            Chips size to their content (flex-wrap, not grid columns), so no empty space is left on narrow screens. */}
+        <ul class="mt-4 flex flex-wrap gap-2 sm:gap-3">
           {alumni.map((m) => (
-            <li class="block-dark flex items-center gap-2.5 p-2.5">
+            <li class="block-dark flex items-center gap-2.5 py-2.5 pr-4 pl-2.5">
               {m.data.photo ? (
                 <img src={`/media/people/${m.data.photo}.webp`} alt={m.data.name.en} width="36" height="36" loading="lazy" class="h-9 w-9 shrink-0 rounded-full object-cover" style={`object-position:${m.data.photoPos}`} />
               ) : (

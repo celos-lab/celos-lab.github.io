@@ -12,12 +12,12 @@ const pi = (await getEntry('members', 'seungho-han'))!.data;
 ---
 
 <article class={`rounded-xl p-6 sm:p-7 ${className}`}>
-  <p class="text-sm font-bold">{t('about.welcome')}</p>
-  <div class="mt-4 flex gap-5">
-    <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-32 w-26 shrink-0 rounded-xl object-cover object-top shadow-lg" loading="lazy" />
+  <div class="flex gap-5">
+    <a href={links.cv} class="shrink-0" aria-label={`${pi.name.en}, PI page`}>
+      <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-32 w-26 rounded-xl object-cover object-top transition hover:opacity-85" loading="lazy" />
+    </a>
     <div class="min-w-0">
-      <p class="text-xs font-semibold uppercase tracking-wider text-white/70">{t('about.pi')}</p>
-      <p class="mt-1 text-2xl font-bold">{pi.name.en} <span class="text-base font-medium text-white/70">Ph.D.</span></p>
+      <p class="text-2xl font-bold">{pi.name.en} <span class="text-base font-medium text-white/70">Ph.D.</span></p>
       <p class="mt-1 text-sm leading-snug text-white/80">{t('about.pi.title')}</p>
     </div>
   </div>

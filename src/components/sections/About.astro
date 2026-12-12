@@ -1,0 +1,24 @@
+---
+// About CELOS card: first cell of the Research Goals grid, navy background (moved from the hero, PI 2026-12-13).
+import { t } from '../../i18n/ui';
+import { rich } from '../../lib/emph';
+
+const keywords = [
+  'Sampling-based model predictive control',
+  'Reinforcement learning',
+  'Diffusion policy',
+  'Autonomous driving/robot',
+  'Sensor fusion',
+  'AI edge controller',
+];
+---
+
+  <article id="about-celos" class="card-b rich flex flex-col rounded-xl border border-white/10 p-5 sm:p-6">
+    <p class="text-xs font-semibold uppercase tracking-wider text-white/60">{t('about.label')}</p>
+    <p class="mt-3 text-sm leading-relaxed text-white/85">● {t('about.body')}</p>
+    <p lang="ko" class="mt-2.5 text-sm leading-relaxed text-white/85" set:html={`● ${rich(t('about.bodyKo'))}`} />
+    <p class="mt-5 text-xs font-bold text-white/60">[{t('about.keywords')}]</p>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      {keywords.map((k) => <li class="rounded-full border border-white/25 px-3 py-1 text-xs">{k}</li>)}
+    </ul>
+  </article>

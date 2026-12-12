@@ -7,6 +7,7 @@ export const ui = {
   'nav.research': 'Research',
   'nav.publications': 'Publications',
   'nav.people': 'People',
+  'nav.peoplePi': 'People (P.I.)',
   'nav.news': 'News',
   'nav.achievements': 'Achievements',
   'nav.projects': 'Projects',

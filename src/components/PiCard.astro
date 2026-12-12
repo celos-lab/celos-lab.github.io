@@ -11,8 +11,8 @@ const { class: className = 'card-a-dark' } = Astro.props;
 const pi = (await getEntry('members', 'seungho-han'))!.data;
 ---
 
-<!-- Hover lift and photo zoom match the member cards. The whole card opens the PI page (a stretched link under the content); email, See more and LinkedIn stay clickable on top (PI 2026-12-13). -->
-<article class={`group relative rounded-xl p-6 transition hover:-translate-y-1 hover:border-white/25 sm:p-7 ${className}`}>
+<!-- Hover lift, slightly lighter background and photo zoom (PI 2026-12-13); lift and zoom match the member cards. The whole card opens the PI page (a stretched link under the content); email, See more and LinkedIn stay clickable on top (PI 2026-12-13). -->
+<article class={`group relative rounded-xl p-6 transition hover:-translate-y-1 hover:border-white/25 hover:bg-[#2e2e2e]! sm:p-7 ${className}`}>
   <a href={links.cv} class="absolute inset-0 rounded-xl" aria-label={`${pi.name.en}, PI page`}></a>
   <div class="pointer-events-none relative flex gap-5">
     <div class="h-32 w-26 shrink-0 overflow-hidden rounded-xl">

@@ -11,21 +11,21 @@ const { class: className = 'card-a-dark' } = Astro.props;
 const pi = (await getEntry('members', 'seungho-han'))!.data;
 ---
 
-<article class={`rounded-xl p-6 sm:p-7 ${className}`}>
-  <div class="flex gap-5">
-    <a href={links.cv} class="shrink-0" aria-label={`${pi.name.en}, PI page`}>
-      <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-32 w-26 rounded-xl object-cover object-top transition hover:opacity-85" loading="lazy" />
-    </a>
+<!-- The whole card opens the PI page (a stretched link under the content); email, See more and LinkedIn stay clickable on top (PI 2026-12-13). -->
+<article class={`relative rounded-xl p-6 transition hover:border-white/30 sm:p-7 ${className}`}>
+  <a href={links.cv} class="absolute inset-0 rounded-xl" aria-label={`${pi.name.en}, PI page`}></a>
+  <div class="pointer-events-none relative flex gap-5">
+    <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-32 w-26 shrink-0 rounded-xl object-cover object-top" loading="lazy" />
     <div class="min-w-0">
       <p class="text-2xl font-bold">{pi.name.en} <span class="text-base font-medium text-white/70">Ph.D.</span></p>
       <p class="mt-1 text-sm leading-snug text-white/80">{t('about.pi.title')}</p>
     </div>
   </div>
-  <dl class="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-    <div><dt class="text-white/60">Email</dt><dd><a class="font-medium hover:underline" href={`mailto:${links.email}`}>{links.email}</a></dd></div>
+  <dl class="pointer-events-none relative mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+    <div><dt class="text-white/60">Email</dt><dd><a class="pointer-events-auto font-medium hover:underline" href={`mailto:${links.email}`}>{links.email}</a></dd></div>
     <div><dt class="text-white/60">{t('about.office')}</dt><dd class="font-medium">{t('about.office.value')}</dd></div>
   </dl>
-  <div class="mt-5 flex flex-wrap gap-2">
+  <div class="relative mt-5 flex flex-wrap gap-2">
     <a href={links.cv} class="rounded-md bg-white px-4 py-2 text-sm font-semibold text-brand-black transition hover:bg-brand-black hover:text-white">{t('members.seeMore')} →</a>
     <a href={links.linkedin} class="inline-flex items-center gap-2 rounded-md border border-white/50 py-2 pr-4 pl-2.5 text-sm font-semibold transition hover:bg-white/10">
       <span class="grid h-5 w-5 place-items-center rounded bg-white"><BrandIcon name={'linkedin'} class="h-3.5 w-3.5" /></span>

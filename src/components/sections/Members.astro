@@ -53,14 +53,14 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
         {/* Alumni cards use the current-member grid widths; affiliation in Korean, then English on its own unbroken line, same size as the name (PI 2026-12-12). */}
         <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {alumni.map((m) => (
-            <li class="block-dark flex items-center gap-2.5 py-2.5 pr-4 pl-2.5">
+            <li class="block-dark flex flex-col items-center p-3 text-center">
+              {/* Stacked: small photo on top, then name, then current affiliation (PI 2026-12-13). Alumni show no lab role (PI 2026-12-12). */}
               {m.data.photo ? (
-                <img src={`/media/people/${m.data.photo}.webp`} alt={m.data.name.en} width="36" height="36" loading="lazy" class="h-9 w-9 shrink-0 rounded-full object-cover" style={`object-position:${m.data.photoPos}`} />
+                <img src={`/media/people/${m.data.photo}.webp`} alt={m.data.name.en} width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full object-cover" style={`object-position:${m.data.photoPos}`} />
               ) : (
-                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-navy text-xs font-bold text-white/80">{initials(m.data.name.en)}</span>
+                <span class="grid h-14 w-14 place-items-center rounded-full bg-brand-navy text-sm font-bold text-white/80">{initials(m.data.name.en)}</span>
               )}
-              {/* Alumni show name and current affiliation only, not the role they held in the lab (PI decision 2026-12-12). */}
-              <div class="min-w-0">
+              <div class="mt-2 min-w-0 max-w-full">
                 <p class="truncate font-semibold">{m.data.name.en}</p>
                 {m.data.note && <p class="font-semibold text-[#b9cdf5]">{m.data.note}</p>}
                 {m.data.noteEn && <p class="font-semibold whitespace-nowrap text-[#b9cdf5]">{m.data.noteEn}</p>}

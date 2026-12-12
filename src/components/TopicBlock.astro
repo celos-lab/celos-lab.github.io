@@ -10,8 +10,8 @@ interface Props {
 const r = Astro.props.topic.data;
 ---
 
-<article class="block-dark rich flex flex-col p-5 sm:p-6">
-  <h3 class="text-lg font-extrabold leading-snug sm:text-xl">{r.order}. {r.title}</h3>
+<article class="block-dark rich p-5 sm:p-6">
+  <h3 class="text-xl font-extrabold leading-tight sm:text-2xl">{r.order}. {r.title}</h3>
   <p class="mt-3 text-sm leading-relaxed text-white/80 sm:text-base" set:html={`● ${rich(r.summary)}`} />
   <details class="group mt-3 text-sm text-white/70">
     <summary class="cursor-pointer list-none font-semibold select-none hover:text-white">
@@ -19,8 +19,8 @@ const r = Astro.props.topic.data;
     </summary>
     <p lang="ko" class="mt-2 leading-relaxed" set:html={rich(r.summaryKo)} />
   </details>
-  <!-- Clips sit at the bottom so the three equal-width blocks line up (mt-auto). -->
-  <ol class="mt-auto grid grid-cols-2 gap-3 pt-4">
+  <!-- Two clips: always 2 columns (no empty third slot). Three or more: 3 columns where wide enough. -->
+  <ol class={`mt-4 grid grid-cols-2 gap-3 ${r.demos.length === 2 ? '' : 'sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3'}`}>
     {r.demos.map((d, i) => (
       <li>
         <p class="mb-1.5 text-xs font-semibold leading-snug">{i + 1}. {d.caption}</p>

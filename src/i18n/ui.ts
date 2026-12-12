@@ -14,7 +14,6 @@ export const ui = {
   'nav.menu': 'Menu',
   'hero.school': 'School of Electrical Engineering',
   'hero.title': 'Learning-based optimal control for autonomous systems',
-  'hero.explore': 'Explore Research',
   'about.label': 'About CELOS',
   'about.body':
     'The CELOS Lab. conducts research on learning-based optimal control and estimation, covering the control of autonomous vehicles/robots, and the sensor fusion system used in autonomous systems, such as Radar/LiDAR/Camera/IMU.',

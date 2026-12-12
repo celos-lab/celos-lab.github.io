@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
+import PiCard from '../PiCard.astro';
 import { links, t } from '../../i18n/ui';
 
 const all = (await getCollection('members')).sort((a, b) => a.data.order - b.data.order);
@@ -21,16 +22,9 @@ const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').sli
     <SectionHeading title={t('members.title')} />
 
     <h3 class="bar mt-6">{t('members.pi')}</h3>
-    <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-5">
-      <article class="group block-dark overflow-hidden">
-        <div class="aspect-[8/5] overflow-hidden bg-white">
-          <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" loading="lazy" class="h-full w-full object-cover object-[center_15%] transition duration-500 group-hover:scale-105" />
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 p-2 sm:p-3">
-          <p class="text-sm font-bold sm:text-base">{pi.name.en}</p>
-          <a href={links.cv} class="shrink-0 rounded-md bg-white px-2.5 py-1 text-xs font-semibold text-brand-black transition hover:bg-accent-soft hover:text-white">{t('members.seeMore')} →</a>
-        </div>
-      </article>
+    <!-- Full PI card (moved from the hero, PI 2026-12-13), in the same dark card color as the member cards. -->
+    <div class="mt-4 max-w-3xl">
+      <PiCard class="block-dark" />
     </div>
 
     <h3 class="bar mt-8">{t('members.current')}</h3>

@@ -19,11 +19,11 @@ const canonical = new URL(path, Astro.site);
 
 // Links start with "/" so they also work from the PI page; `id` drives the active-item highlight.
 const nav = [
-  { id: 'about', href: '/#about', label: t('nav.about') },
+  // Menu per the design review (2026-12-13): the PI is part of People, Publications points at Achievements.
+  { id: 'research', href: '/#research', label: t('nav.research') },
+  { id: 'achievements', href: '/#achievements', label: t('nav.publications') },
+  { id: 'members', href: '/#members', label: t('nav.people') },
   { id: 'news', href: '/#news', label: t('nav.news') },
-  { id: 'pi', href: links.cv, label: t('nav.pi') },
-  { id: 'members', href: '/#members', label: t('nav.members') },
-  { id: 'achievements', href: '/#achievements', label: t('nav.achievements') },
   { id: 'projects', href: '/#projects', label: t('nav.projects') },
 ];
 
@@ -133,7 +133,7 @@ const jsonLd = [
           </button>
           <a
             href="/#join"
-            class="hidden rounded-md bg-white px-4 py-2 text-sm font-semibold text-brand-black transition hover:bg-accent-soft hover:text-white sm:inline-block"
+            class="hidden rounded-md bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-deep sm:inline-block"
           >
             {t('nav.join')}
           </a>

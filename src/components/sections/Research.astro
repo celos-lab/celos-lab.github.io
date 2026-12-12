@@ -13,12 +13,13 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
   <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
     <SectionHeading title={t('research.title')} />
 
-    <div class="mt-6 grid items-start gap-5 md:grid-cols-2">
+    <!-- Three research areas side by side at equal width; Recruiting is a separate full-width row below (design review 2026-12-13). -->
+    <div class="mt-6 grid gap-5 lg:grid-cols-3">
       <TopicBlock topic={t1} />
       <TopicBlock topic={t2} />
-
       <TopicBlock topic={t3} />
-
+    </div>
+    <div class="mt-5">
       <Join />
     </div>
 

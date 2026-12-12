@@ -21,7 +21,7 @@ const profile = [
 const mediaSize = { logo: 'h-10 w-auto', tiny: 'h-5 w-auto', mark: 'h-6 w-auto dark:rounded dark:bg-white dark:p-0.5', markLg: 'h-7 w-auto dark:rounded dark:bg-white dark:p-0.5', small: 'w-56 rounded-lg', wide: 'w-full max-w-md rounded-lg' };
 // Class sets for the light and dark CV bands.
 const tone = {
-  light: { band: '', card: 'rounded-2xl border border-line bg-surface shadow-sm', head: 'text-brand-black', text: 'text-ink/85', faint: 'text-faint', strong: 'text-brand-black!' },
+  light: { band: '', card: 'rounded-xl border border-line bg-surface shadow-sm', head: 'text-brand-black', text: 'text-ink/85', faint: 'text-faint', strong: 'text-brand-black!' },
   dark: { band: 'section-dark', card: 'block-dark', head: 'text-white', text: 'text-white/80', faint: 'text-white/50', strong: 'text-white!' },
 };
 
@@ -45,7 +45,7 @@ const personJsonLd = {
     <div class="relative mx-auto max-w-5xl px-5 sm:px-8">
       <a href="/" class="text-sm text-white/60 transition hover:text-white">← {t('cv.back')}</a>
       <div class="mt-5 grid items-center gap-6 sm:grid-cols-[12rem_1fr] md:gap-8">
-        <img src="/media/cv/ski.webp" alt="Seungho Han skiing with colleagues" width="688" height="792" class="w-48 rounded-2xl object-cover shadow-2xl shadow-black/50" />
+        <img src="/media/cv/ski.webp" alt="Seungho Han skiing with colleagues" width="688" height="792" class="w-48 rounded-xl object-cover shadow-sm" />
         <div>
           <p class="label">{t('about.pi')}</p>
           <h1 class="mt-1 text-3xl leading-[1.05] font-extrabold tracking-tight text-white lg:text-4xl">{t('cv.title')} <span lang="ko" class="text-lg font-semibold text-white/70 lg:text-xl">({pi.name.ko})</span></h1>

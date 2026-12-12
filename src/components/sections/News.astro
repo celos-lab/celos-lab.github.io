@@ -18,20 +18,20 @@ const tagStyle: Record<string, string> = { Award: red, Grant: red, New: blue, St
 <section id="news" class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
   <SectionHeading title={t('news.title')} />
 
-  <article class="card-a-dark mt-6 grid max-w-4xl items-center gap-5 overflow-hidden rounded-2xl p-5 shadow-xl shadow-brand-navy/10 sm:grid-cols-[1fr_16rem] sm:p-6">
+  <article class="card-a-dark mt-6 grid max-w-4xl items-center gap-5 overflow-hidden rounded-xl p-5 shadow-sm sm:grid-cols-[1fr_16rem] sm:p-6">
     <div>
       <span class="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[0.75rem] font-semibold uppercase tracking-wider">🏆 {t('news.featured')}</span>
       <h3 class="mt-2 text-lg font-bold leading-snug sm:text-xl">
         {t('news.featured.title')} <span lang="ko" class="text-sm font-normal text-white/85">- {t('news.featured.titleKo')}</span>
       </h3>
     </div>
-    <div class="overflow-hidden rounded-lg shadow-xl shadow-brand-navy/40">
+    <div class="overflow-hidden rounded-lg shadow-sm">
       <div class="aspect-video"><Video name="wlr_iros2025" alt="IROS 2025 wheel-legged robot competition run" /></div>
     </div>
   </article>
 
   <div class="mt-5" data-collapsible>
-  <div class="overflow-x-auto rounded-2xl border border-line bg-surface shadow-sm">
+  <div class="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
     <table class="rich rich-blue w-full min-w-[28rem] text-left text-sm">
       <thead class="bg-brand-black text-white">
         <tr>

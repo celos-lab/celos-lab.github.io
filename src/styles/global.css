@@ -5,8 +5,9 @@
 /*
  * Brand colors (set by the PI, 2026-10-24): black #191919, navy #002060.
  * Secondary blues come from the CELOS design guide (design.md, style A).
- * Layout language follows the Gatsby Holo theme: gradient cards alternating with
- * solid navy cards and huge gradient headings, on brand-black dark sections.
+ * Simplified 2026-12-13 (design review): solid headings, no gradient cards, light or no shadows,
+ * 8-12px corners; gradients only in the hero. Palette: navy #002060, black #191919, accent #3D6FD1,
+ * background #F4F6FA, surface #FFFFFF.
  */
 @theme {
   --color-brand-navy: #002060;
@@ -23,7 +24,7 @@
   --color-ink: #191919;
   --color-muted: #55606e;
   --color-faint: #6b778a;
-  --color-paper: #eef1f7;
+  --color-paper: #f4f6fa;
   --color-surface: #ffffff;
   --color-card: #f7f9fd;
   --color-line: #d6deec;
@@ -61,13 +62,9 @@ body {
   @apply text-sm font-semibold uppercase tracking-[0.12em] text-brand-black sm:text-base;
 }
 
-/* Huge gradient heading, Holo style. */
+/* Section heading: solid navy (white on dark), no gradient (design review 2026-12-13). */
 .display {
-  @apply text-3xl font-extrabold leading-[1.05] tracking-tight lg:text-4xl;
-  background: linear-gradient(100deg, var(--color-brand-navy) 0%, var(--color-accent) 55%, var(--color-accent-soft) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  @apply text-3xl font-extrabold leading-[1.05] tracking-tight text-brand-navy lg:text-4xl;
 }
 
 /* Inline markup from the data files (lib/emph.ts): bold and underline, as on the Notion page. */
@@ -101,15 +98,15 @@ body {
   @apply text-white/60;
 }
 .section-dark .display {
-  background-image: linear-gradient(100deg, #ffffff 0%, #b9cdf5 45%, var(--color-accent-soft) 100%);
+  @apply text-white;
 }
 /* Raised block on a dark section, like the Notion page blocks. */
 .block-dark {
-  @apply rounded-2xl border border-white/10 bg-[#232323] shadow-2xl shadow-black/40;
+  @apply rounded-xl border border-white/10 bg-[#232323];
 }
 /* Navy title bar inside a dark block. */
 .bar {
-  @apply rounded-lg bg-brand-navy px-4 py-2 text-xl font-extrabold italic text-white;
+  @apply rounded-lg bg-brand-navy px-4 py-2 text-xl font-extrabold text-white;
 }
 
 /* Gradient card (card A) and solid navy card (card B). */
@@ -118,8 +115,7 @@ body {
   @apply text-white;
 }
 .card-a-dark {
-  background: linear-gradient(115deg, #1f4595 0%, #163a82 45%, var(--color-brand-navy) 100%);
-  @apply text-white;
+  @apply bg-brand-navy text-white;
 }
 .card-b {
   @apply bg-brand-navy text-white;
@@ -161,10 +157,10 @@ body {
   min-width: 2rem;
   height: 4px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, var(--color-brand-navy), var(--color-accent-soft));
+  background: var(--color-brand-navy);
 }
 .section-dark .heading-bar {
-  background: linear-gradient(90deg, #ffffff, var(--color-accent-soft));
+  background: rgb(255 255 255 / 0.6);
 }
 
 /* Reading progress line along the bottom edge of the header. */
@@ -192,10 +188,10 @@ body {
   @apply text-white/60;
 }
 .dark .display {
-  background-image: linear-gradient(100deg, #ffffff 0%, #b9cdf5 45%, var(--color-accent-soft) 100%);
+  @apply text-white;
 }
 .dark .heading-bar {
-  background: linear-gradient(90deg, #ffffff, var(--color-accent-soft));
+  background: rgb(255 255 255 / 0.6);
 }
 .dark .text-brand-navy,
 .dark .text-accent-deep {

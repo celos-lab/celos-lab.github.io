@@ -11,11 +11,13 @@ const { class: className = 'card-a-dark' } = Astro.props;
 const pi = (await getEntry('members', 'seungho-han'))!.data;
 ---
 
-<!-- The whole card opens the PI page (a stretched link under the content); email, See more and LinkedIn stay clickable on top (PI 2026-12-13). -->
-<article class={`relative rounded-xl p-6 transition hover:border-white/30 sm:p-7 ${className}`}>
+<!-- Hover lift and photo zoom match the member cards. The whole card opens the PI page (a stretched link under the content); email, See more and LinkedIn stay clickable on top (PI 2026-12-13). -->
+<article class={`group relative rounded-xl p-6 transition hover:-translate-y-1 hover:border-white/25 sm:p-7 ${className}`}>
   <a href={links.cv} class="absolute inset-0 rounded-xl" aria-label={`${pi.name.en}, PI page`}></a>
   <div class="pointer-events-none relative flex gap-5">
-    <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-32 w-26 shrink-0 rounded-xl object-cover object-top" loading="lazy" />
+    <div class="h-32 w-26 shrink-0 overflow-hidden rounded-xl">
+      <img src={`/media/people/${pi.photo}.webp`} alt={pi.name.en} width="480" height="584" class="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" loading="lazy" />
+    </div>
     <div class="min-w-0">
       <p class="text-2xl font-bold">{pi.name.en} <span class="text-base font-medium text-white/70">Ph.D.</span></p>
       <p class="mt-1 text-sm leading-snug text-white/80">{t('about.pi.title')}</p>

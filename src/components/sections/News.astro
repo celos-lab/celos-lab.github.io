@@ -8,6 +8,7 @@ import { rich } from '../../lib/emph';
 const news = (await getCollection('news')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const PREVIEW = 11;
 // Three tag colors only: red for achievements (Award, Grant; short labels replaced 'Achievement', PI 2026-12-12), blue for new members and starts, gray for the rest.
+// Tag column shrinks to the widest tag (w-px + nowrap, PI 2026-12-12).
 const red = 'bg-celos-red/10 text-celos-red';
 const blue = 'bg-accent/10 text-accent-deep';
 const gray = 'bg-slate-200/70 text-slate-600';
@@ -34,15 +35,15 @@ const tagStyle: Record<string, string> = { Award: red, Grant: red, New: blue, St
     <table class="rich rich-blue w-full min-w-[28rem] text-left text-sm">
       <thead class="bg-brand-black text-white">
         <tr>
-          <th scope="col" class="w-24 px-5 py-3 font-semibold">{t('news.tag')}</th>
-          <th scope="col" class="px-5 py-3 font-semibold">{t('news.item')}</th>
+          <th scope="col" class="w-px py-3 pr-2 pl-4 font-semibold whitespace-nowrap">{t('news.tag')}</th>
+          <th scope="col" class="py-3 pr-5 pl-2 font-semibold">{t('news.item')}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-line">
         {news.map((n, i) => (
           <tr class={`align-top transition hover:bg-card ${i >= PREVIEW ? 'extra' : ''}`}>
-            <td class="px-5 py-3"><span class={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${tagStyle[n.data.tag]}`}>{n.data.tag}</span></td>
-            <td class="px-5 py-3 text-ink">
+            <td class="w-px py-3 pr-2 pl-4 whitespace-nowrap"><span class={`rounded-full px-2 py-0.5 text-xs font-semibold ${tagStyle[n.data.tag]}`}>{n.data.tag}</span></td>
+            <td class="py-3 pr-5 pl-2 text-ink">
               <span set:html={rich(n.data.title)} />
               {n.data.titleKo && <span lang="ko" class="text-xs text-muted" set:html={` - ${rich(n.data.titleKo)}`} />}
             </td>

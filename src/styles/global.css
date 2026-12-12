@@ -197,6 +197,10 @@ body {
 .dark .text-accent-deep {
   color: #8fb0ee;
 }
+/* Bold blue words in light sections (Lab News etc.) were dark blue on the dark background. */
+.dark section:not(.section-dark) .rich-blue b {
+  color: #8fb0ee;
+}
 .dark section:not(.section-dark) .text-brand-black {
   color: var(--color-ink);
 }

@@ -320,6 +320,26 @@ const jsonLd = [
         }, { passive: true });
       });
 
+      // Floating Recruiting button: bring the "We want you" block to the middle of the screen (PI 2026-12-13).
+      // From another page the link opens /#join, and the block is centered after load.
+      const centerJoin = (smooth: boolean) => {
+        const j = document.getElementById('join');
+        if (!j) return false;
+        // Center it in the area below the fixed header (scrollIntoView would add the page's scroll padding and margin).
+        const head = document.getElementById('top-bar')?.offsetHeight ?? 0;
+        const r = j.getBoundingClientRect();
+        const top = window.scrollY + r.top - head - Math.max(0, (window.innerHeight - head - r.height) / 2);
+        window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+        return true;
+      };
+      document.getElementById('to-recruit')?.addEventListener('click', (e) => {
+        if (centerJoin(true)) {
+          e.preventDefault();
+          history.replaceState(null, '', '#join');
+        }
+      });
+      if (location.hash === '#join') window.addEventListener('load', () => centerJoin(false));
+
       const links = new Map(
         [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav!, a]),
       );

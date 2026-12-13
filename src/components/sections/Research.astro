@@ -28,12 +28,12 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
         <a href={links.youtube} class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold transition hover:bg-white/20"><BrandIcon name="youtube" /> YouTube CELOS Lab</a>
         <a href={links.blog} class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold transition hover:bg-white/20"><BrandIcon name="blog" /> CELOS Lab. Tech Blog</a>
       </div>
-      {/* Cards scroll sideways on their own (about 4 in view on desktop, 3 on tablets, 1.6 on phones). Drag with the mouse or swipe
+      {/* Cards scroll sideways on their own (about 5 in view on desktop, 3 on tablets, 1.6 on phones). Drag with the mouse or swipe
           to move them; hovering pauses. The list is drawn twice so the loop is seamless (PI 2026-12-13). Script: Base.astro. */}
       <div class="marquee @container mt-4 cursor-grab overflow-x-auto select-none active:cursor-grabbing" data-marquee>
         <ul class="flex w-max gap-3 pr-3 sm:gap-4 sm:pr-4">
           {[...history, ...history].map((h, i) => (
-            <li class="w-[calc((100cqw-0.75rem)/1.6)] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#3a3a3a] sm:w-[calc((100cqw-2rem)/3)] lg:w-[calc((100cqw-3rem)/4)]" aria-hidden={i >= history.length ? 'true' : undefined}>
+            <li class="w-[calc((100cqw-0.75rem)/1.6)] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#3a3a3a] sm:w-[calc((100cqw-2rem)/3)] lg:w-[calc((100cqw-4rem)/5)]" aria-hidden={i >= history.length ? 'true' : undefined}>
               <div class="aspect-[4/3] overflow-hidden bg-white">
                 <img src={`/media/etc/${h.data.image}.webp`} alt={i >= history.length ? '' : h.data.title} draggable="false" class="h-full w-full object-cover" loading="lazy" />
               </div>

@@ -70,7 +70,7 @@ export const ui = {
   'join.label': 'Recruiting',
   'join.title': 'Join the CELOS Lab',
   'join.badge': 'We want you',
-  'join.list': '아래 희망자는 **__설문조사 작성__** (fill out the survey for consultation)',
+  'join.list': '아래 희망자는 **__우측 설문조사링크 작성__** (fill out the survey link on the right for consultation)',
   'join.item.1': '진로면담 (Career consultation)',
   'join.item.2': '학부인턴 진행 (Undergraduate internship)',
   'join.item.3': '석/박사과정 진학 (M.S./Ph.D. program admission)',

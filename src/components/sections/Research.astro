@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
 import TopicBlock from '../TopicBlock.astro';
 import Join from './Join.astro';
-import { t } from '../../i18n/ui';
+import BrandIcon from '../BrandIcon.astro';
+import { links, t } from '../../i18n/ui';
 
 const [t1, t2, t3] = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
 const history = (await getCollection('history')).sort((a, b) => a.data.order - b.data.order);
@@ -21,8 +22,11 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
     </div>
 
     <article id="etc" class="block-dark mt-10 p-5 lg:mt-14">
-      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <!-- YouTube and Tech Blog buttons sit beside the heading (moved from the recruiting block, PI 2026-12-13). -->
+      <div class="flex flex-wrap items-center gap-3">
         <h3 class="bar">{t('history.subtitle')}</h3>
+        <a href={links.youtube} class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold transition hover:bg-white/20"><BrandIcon name="youtube" /> YouTube CELOS Lab</a>
+        <a href={links.blog} class="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-4 py-2 text-sm font-semibold transition hover:bg-white/20"><BrandIcon name="blog" /> CELOS Lab. Tech Blog</a>
       </div>
       {/* Cards scroll sideways on their own (about 4 in view on desktop, 3 on tablets, 1.6 on phones). Drag with the mouse or swipe
           to move them; hovering pauses. The list is drawn twice so the loop is seamless (PI 2026-12-13). Script: Base.astro. */}

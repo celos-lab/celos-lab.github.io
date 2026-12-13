@@ -13,8 +13,8 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
   <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
     <SectionHeading title={t('research.title')} />
 
-    <!-- Three topic rows in one block, thin dividers between them (PI 2026-12-13). -->
-    <div class="block-dark mt-6 divide-y divide-white/10 p-5 sm:p-6">
+    <!-- Three topic rows, each its own card (PI 2026-12-13). -->
+    <div class="mt-6 grid gap-5">
       <TopicBlock topic={t1} />
       <TopicBlock topic={t2} />
       <TopicBlock topic={t3} />

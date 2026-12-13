@@ -121,6 +121,22 @@ body {
   @apply bg-brand-navy text-white;
 }
 
+/* Previous projects: endless sideways scroll. The track holds the list twice, so moving it by half loops seamlessly.
+   Runs regardless of the OS "reduce motion" setting, like the heading fade (PI decision); hover pauses it. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
 /* Keyboard focus. */
 :focus-visible {
   outline: 2px solid var(--color-accent-soft);

@@ -16,13 +16,13 @@ const keywords = [
   <article id="about-celos" class="card-b rich grid gap-5 rounded-xl border border-white/10 p-5 sm:p-6 md:grid-cols-[3fr_2fr] md:gap-8">
     {/* Body only, no title; English underlined like the Korean (PI 2026-12-13). */}
     <div>
-      <p class="text-sm leading-relaxed text-white/85" set:html={`● ${rich(t('about.body'))}`} />
-      <p lang="ko" class="mt-2.5 text-sm leading-relaxed text-white/85" set:html={`● ${rich(t('about.bodyKo'))}`} />
+      <p class="text-sm leading-relaxed text-white/85 sm:text-base" set:html={`● ${rich(t('about.body'))}`} />
+      <p lang="ko" class="mt-2.5 text-sm leading-relaxed text-white/85 sm:text-base" set:html={`● ${rich(t('about.bodyKo'))}`} />
     </div>
     <div class="md:border-l md:border-white/15 md:pl-8">
-      <p class="text-xs font-bold text-white/60">[{t('about.keywords')}]</p>
+      <p class="text-xs font-bold text-white/60 sm:text-sm">[{t('about.keywords')}]</p>
       <ul class="mt-2 flex flex-wrap gap-2">
-        {keywords.map((k) => <li class="rounded-full border border-white/25 px-3 py-1 text-xs">{k}</li>)}
+        {keywords.map((k) => <li class="rounded-full border border-white/25 px-3 py-1 text-xs sm:text-sm">{k}</li>)}
       </ul>
     </div>
   </article>

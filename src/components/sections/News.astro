@@ -54,7 +54,7 @@ const tagStyle: Record<string, string> = { Award: red, Grant: red, New: blue, St
     </table>
   </div>
   {news.length > PREVIEW && (
-    <button type="button" data-collapse-btn data-less={`${t('pubs.showLess')} ▴`} class="mt-3 rounded-md bg-brand-black px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-navy">
+    <button type="button" data-collapse-btn data-less={`${t('pubs.showLess')} ▴`} class="mt-3 rounded-md bg-[#303030] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3d3d3d]">
       {t('pubs.showAll')} ({news.length}) ▾
     </button>
   )}

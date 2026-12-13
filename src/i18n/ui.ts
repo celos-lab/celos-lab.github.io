@@ -69,7 +69,7 @@ export const ui = {
   'partners.international': 'International',
   'join.label': 'Recruiting',
   'join.title': 'Join the CELOS Lab',
-  'join.badge': 'We want you!',
+  'join.badge': 'We want you',
   'join.list': '아래 희망자는 **__설문조사 작성__** (fill out the survey for consultation)',
   'join.item.1': '진로면담 (Career consultation)',
   'join.item.2': '학부인턴 진행 (Undergraduate internship)',

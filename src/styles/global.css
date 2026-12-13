@@ -121,20 +121,13 @@ body {
   @apply bg-brand-navy text-white;
 }
 
-/* Previous projects: endless sideways scroll. The track holds the list twice, so moving it by half loops seamlessly.
-   Runs regardless of the OS "reduce motion" setting, like the heading fade (PI decision); hover pauses it. */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
+/* Previous projects: sideways auto-scroll driven by a script in Base.astro (drag and swipe work too); the scrollbar is hidden. */
 .marquee {
+  scrollbar-width: none;
   mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+.marquee::-webkit-scrollbar {
+  display: none;
 }
 
 /* Keyboard focus. */

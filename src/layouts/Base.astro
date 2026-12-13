@@ -278,6 +278,48 @@ const jsonLd = [
       );
       document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
+      // Previous projects: auto-scroll about 40px/s and loop at the halfway point (the list is drawn twice).
+      // Mouse: hover pauses, drag moves. Touch: native swipe, auto-scroll resumes 2 s after the finger lifts.
+      // Runs regardless of the OS "reduce motion" setting, like the heading fade (PI decision).
+      document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((box) => {
+        let pos = 0, last = 0, hover = false, drag = false, touchHold = 0, startX = 0, startPos = 0;
+        const half = () => (box.scrollWidth) / 2;
+        const wrap = () => {
+          const h = half();
+          if (pos >= h) pos -= h;
+          if (pos < 0) pos += h;
+        };
+        const tick = (now: number) => {
+          const dt = last ? Math.min(now - last, 100) : 0;
+          last = now;
+          if (!hover && !drag && now > touchHold) {
+            pos += dt * 0.04;
+            wrap();
+            box.scrollLeft = pos;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+        box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; drag = false; } });
+        box.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          drag = true; startX = e.clientX; startPos = box.scrollLeft;
+        });
+        window.addEventListener('pointerup', () => { drag = false; });
+        box.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          pos = startPos - (e.clientX - startX);
+          wrap();
+          box.scrollLeft = pos;
+        });
+        box.addEventListener('touchstart', () => { touchHold = Infinity; }, { passive: true });
+        box.addEventListener('touchend', () => { touchHold = performance.now() + 2000; }, { passive: true });
+        box.addEventListener('scroll', () => {
+          if (touchHold > performance.now() || hover) { pos = box.scrollLeft; wrap(); if (Math.abs(box.scrollLeft - pos) > 1) box.scrollLeft = pos; }
+        }, { passive: true });
+      });
+
       const links = new Map(
         [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav!, a]),
       );

@@ -116,22 +116,22 @@ const stats = [
   </div>
 
   <h3 id="awards" class="display mt-12 scroll-mt-20">{t('awards.title')}</h3>
-  <!-- Award cards scroll sideways like Previous projects (about 5 in view on desktop); drag or swipe, hover pauses (PI 2026-12-13).
+  <!-- Award cards scroll sideways like Previous projects (about 5 in view on desktop, 3 on phones); drag or swipe, hover pauses (PI 2026-12-13).
        The list is drawn twice for a seamless loop; the copy is hidden from screen readers. Script: Base.astro ([data-marquee]). -->
   <div class="marquee @container mt-6 cursor-grab overflow-x-auto select-none active:cursor-grabbing" data-marquee>
     <ul class="rich rich-blue flex w-max gap-3 py-1 pr-3 sm:gap-4 sm:pr-4">
       {[...awards, ...awards].map((a, i) => (
-        <li class="w-[calc((100cqw-0.75rem)/1.6)] shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-sm sm:w-[calc((100cqw-2rem)/3)] lg:w-[calc((100cqw-4rem)/5)]" aria-hidden={i >= awards.length ? 'true' : undefined}>
+        <li class="w-[calc((100cqw-1.5rem)/3)] shrink-0 overflow-hidden rounded-xl border border-line bg-surface shadow-sm sm:w-[calc((100cqw-2rem)/3)] lg:w-[calc((100cqw-4rem)/5)]" aria-hidden={i >= awards.length ? 'true' : undefined}>
           {a.data.image && (
             <div class="aspect-[4/3] overflow-hidden bg-card">
               <img src={`/media/awards/${a.data.image}.webp`} alt={i >= awards.length ? '' : (a.data.titleKo ?? '')} draggable="false" class="h-full w-full object-cover" style={`object-position:${a.data.imagePos}`} loading="lazy" />
             </div>
           )}
-          <div class="p-3">
-            <p class="font-mono text-xs text-accent-deep sm:text-sm">{a.data.year}</p>
-            <p class="mt-0.5 text-sm font-medium leading-snug sm:text-base">
+          <div class="p-2 sm:p-3">
+            <p class="font-mono text-[0.8125rem] text-accent-deep sm:text-sm">{a.data.year}</p>
+            <p class="mt-0.5 text-[0.8125rem] font-medium leading-snug sm:text-base">
               <span set:html={rich(a.data.title)} />
-              {a.data.titleKo && <span lang="ko" class="text-xs font-normal text-muted sm:text-sm"> - {a.data.titleKo}{a.data.winners && `, 수상-${a.data.winners}`}</span>}
+              {a.data.titleKo && <span lang="ko" class="text-[0.8125rem] font-normal text-muted sm:text-sm"> - {a.data.titleKo}{a.data.winners && `, 수상-${a.data.winners}`}</span>}
             </p>
           </div>
         </li>

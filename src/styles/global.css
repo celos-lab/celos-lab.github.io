@@ -41,6 +41,15 @@
   --text-base--line-height: 1.5;
 }
 
+/* Narrow phones (below 640px): small text one step larger, so 13px becomes 14px and 15px becomes 16px (PI 2026-12-13).
+   Tablets, foldables opened wide and desktops keep the sizes above. */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.875rem;
+    --text-sm: 1rem;
+  }
+}
+
 /*
  * `only light` keeps browser-side forced darkening (Chrome "darken websites", Samsung Internet
  * dark mode and the like) from recoloring the light theme; the site has its own dark theme.

@@ -165,6 +165,14 @@ body {
 .js .reveal.is-visible {
   opacity: 1;
 }
+/* Research Goals topic cards fade in while rising 24px as they scroll into view (PI 2026-12-13). */
+.js .reveal.reveal-up {
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.05s, transform 0.8s ease 0.05s;
+}
+.js .reveal.reveal-up.is-visible {
+  transform: none;
+}
 
 /* Section heading: an accent bar beside the title runs to the edge of the section container. */
 .heading .display {

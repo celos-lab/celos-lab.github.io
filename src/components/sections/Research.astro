@@ -13,14 +13,14 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
   <div class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-14">
     <SectionHeading title={t('research.title')} />
 
-    <!-- Three topic columns (PI 2026-12-13). -->
-    <div class="mt-6 grid items-start gap-5 lg:grid-cols-3">
+    <!-- Three topic rows in one block, thin dividers between them (PI 2026-12-13). -->
+    <div class="block-dark mt-6 divide-y divide-white/10 p-5 sm:p-6">
       <TopicBlock topic={t1} />
       <TopicBlock topic={t2} />
       <TopicBlock topic={t3} />
     </div>
 
-    <article id="etc" class="block-dark mt-5 p-5">
+    <article id="etc" class="block-dark mt-10 p-5 lg:mt-14">
       <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 class="bar">{t('history.subtitle')}</h3>
       </div>

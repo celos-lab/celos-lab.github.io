@@ -1,5 +1,6 @@
 ---
-// One research topic as a dark block: title, summary (bold/underline as on Notion), "Kor." toggle, numbered demo clips.
+// One research topic as a row: number and title on the left third, two clips side by side on the right (PI 2026-12-13).
+// The "Our lab ..." summary and Kor. toggle are hidden (PI 2026-12-13); the text stays in research.yaml.
 import type { CollectionEntry } from 'astro:content';
 import Video from './Video.astro';
 import { rich } from '../lib/emph';
@@ -10,14 +11,13 @@ interface Props {
 const r = Astro.props.topic.data;
 ---
 
-<article class="block-dark rich p-5 sm:p-6">
+<article class="rich grid gap-4 py-6 first:pt-0 last:pb-0 lg:grid-cols-[1fr_2fr] lg:gap-8">
   <h3 class="text-xl font-extrabold leading-tight sm:text-2xl">{r.order}. {r.title}</h3>
-  {/* The "Our lab ..." summary and Kor. toggle are hidden (PI 2026-12-13); the text stays in research.yaml. */}
-  {/* Clips: two side by side when the topic is full width, stacked when the three topics share a row. Larger captions in regular weight, method names underlined (PI 2026-12-13). */}
-  <ol class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+  {/* Captions (regular weight, method names underlined) share one row via subgrid, so the two clips line up. */}
+  <ol class="grid grid-cols-2 gap-x-3 gap-y-1.5 sm:gap-x-4">
     {r.demos.map((d, i) => (
-      <li>
-        <p class="mb-1.5 text-sm leading-snug sm:text-base" set:html={`${i + 1}. ${rich(d.caption)}`} />
+      <li class="row-span-2 grid grid-rows-subgrid">
+        <p class="text-sm leading-snug sm:text-base" set:html={`${i + 1}. ${rich(d.caption)}`} />
         <div class="aspect-video overflow-hidden rounded-lg bg-black ring-1 ring-white/10">
           <Video name={d.media} alt={d.caption.replace(/\*\*|__/g, '')} />
         </div>

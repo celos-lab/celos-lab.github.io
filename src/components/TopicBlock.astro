@@ -1,5 +1,5 @@
 ---
-// One research topic as its own card: title and two clips in a 2:3:3 ratio on wide screens; even-numbered topics put the title on the right (PI 2026-12-13).
+// One research topic as its own card: title and two clips in a 2:3:3 ratio on wide screens; even-numbered topics put the title on the right, left-aligned; a white vertical line separates title and clips (PI 2026-12-13).
 // The "Our lab ..." summary and Kor. toggle are hidden (PI 2026-12-13); the text stays in research.yaml.
 import type { CollectionEntry } from 'astro:content';
 import Video from './Video.astro';
@@ -13,7 +13,7 @@ const flip = r.order % 2 === 0;
 ---
 
 <article class={`block-dark rich grid gap-4 p-5 sm:p-6 lg:gap-6 ${flip ? 'lg:grid-cols-[6fr_2fr]' : 'lg:grid-cols-[2fr_6fr]'}`}>
-  <h3 class={`text-xl font-extrabold leading-tight sm:text-2xl ${flip ? 'lg:order-2 lg:text-right' : ''}`}>{r.order}. {r.title}</h3>
+  <h3 class={`text-xl font-extrabold leading-tight sm:text-2xl lg:self-stretch ${flip ? 'lg:order-2 lg:border-l lg:border-white/60 lg:pl-6' : 'lg:border-r lg:border-white/60 lg:pr-6'}`}>{r.order}. {r.title}</h3>
   {/* Captions (regular weight, method names underlined) share one row via subgrid, so the two clips line up. */}
   <ol class="grid grid-cols-2 gap-x-3 gap-y-1.5 sm:gap-x-4">
     {r.demos.map((d, i) => (

@@ -19,12 +19,12 @@ const canonical = new URL(path, Astro.site);
 
 // Links start with "/" so they also work from the PI page; `id` drives the active-item highlight.
 const nav = [
-  // Menu per the design review (2026-12-13): the PI is part of People, Publications points at Achievements.
+  // Menu per the design review (2026-12-13): the PI is part of People, Publications points at Achievements; News follows Publications (2026-12-13).
   { id: 'research', href: '/#research', label: t('nav.research') },
-  { id: 'news', href: '/#news', label: t('nav.news') },
   { id: 'members', href: '/#members', label: t('nav.people') },
   { id: 'pi', href: links.cv, label: t('nav.peoplePi') },
   { id: 'achievements', href: '/#achievements', label: t('nav.publications') },
+  { id: 'news', href: '/#news', label: t('nav.news') },
   { id: 'projects', href: '/#projects', label: t('nav.projects') },
 ];
 

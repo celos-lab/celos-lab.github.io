@@ -20,11 +20,11 @@ const profile = [
 ].filter((p) => p.href) as { label: string; href: string; icon: 'wos' | 'orcid' | 'linkedin' | 'youtube' }[];
 // mark: affiliation logos under a CV entry (Hanyang, KAIST), a bit taller than the Samsung wordmark because they carry an emblem or a second line (PI 2026-12-10).
 const mediaSize = { logo: 'h-10 w-auto', tiny: 'h-5 w-auto', mark: 'h-6 w-auto dark:rounded dark:bg-white dark:p-0.5', markLg: 'h-7 w-auto dark:rounded dark:bg-white dark:p-0.5', small: 'w-56 rounded-lg', wide: 'w-full max-w-md rounded-lg' };
-// Group titles (■) are text-lg and Lectures lines text-base; all media are indented to the text after "-" (PI 2026-12-14).
+// Group titles (■) are text-lg; Lectures are course cards; all media are indented to the text after "-" (PI 2026-12-14).
 // Class sets for the light and dark CV bands.
 const tone = {
-  light: { band: '', card: 'rounded-xl border border-line bg-surface shadow-sm', head: 'text-brand-black', text: 'text-ink/85', faint: 'text-faint', strong: 'text-brand-black!' },
-  dark: { band: 'section-dark', card: 'block-dark', head: 'text-white', text: 'text-white/80', faint: 'text-white/50', strong: 'text-white!' },
+  light: { band: '', card: 'rounded-xl border border-line bg-surface shadow-sm', head: 'text-brand-black', text: 'text-ink/85', faint: 'text-faint', strong: 'text-brand-black!', sub: 'border border-line bg-paper', badge: 'bg-brand-navy/10 text-accent-deep', placeholder: 'bg-brand-navy/5 text-brand-navy' },
+  dark: { band: 'section-dark', card: 'block-dark', head: 'text-white', text: 'text-white/80', faint: 'text-white/50', strong: 'text-white!', sub: 'border border-white/10 bg-white/[0.04]', badge: 'bg-white/10 text-accent-soft', placeholder: 'bg-white/[0.06] text-white' },
 };
 
 const personJsonLd = {
@@ -77,30 +77,20 @@ const personJsonLd = {
     return (
     <section class={c.band}>
     <div class="mx-auto max-w-5xl px-5 py-8 sm:px-8 lg:py-12">
-      <article class={`rich rich-blue p-5 sm:p-7 ${c.card}`}>
+      {/* Lectures has no outer card, only the course cards (PI 2026-12-14). */}
+      <article class={`rich rich-blue ${sec.id === 'lectures' ? '' : `p-5 sm:p-7 ${c.card}`}`}>
         <h2 class="bar text-[1.375rem]! sm:text-2xl!">{sec.data.title}</h2>
-        <div class="mt-5 grid gap-5">
+        <div class={`mt-5 grid ${sec.id === 'lectures' ? 'gap-10' : 'gap-5'}`}>
           {sec.data.groups.map((g) => (
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-x-3">
                 <h3 class={`text-lg font-bold ${c.head}`}>■ {g.title}</h3>
                 {g.period && <p class={`font-mono text-xs ${c.faint}`}>{g.period}</p>}
               </div>
-              <ul class={`mt-1.5 grid gap-1 ${sec.id === 'lectures' ? 'text-base' : 'text-sm'} ${c.text} ${g.columns ? 'md:grid-cols-2 md:gap-x-8' : ''}`}>
+              {g.lines.length > 0 && <ul class={`mt-1.5 grid gap-1 text-sm ${c.text} ${g.columns ? 'md:grid-cols-2 md:gap-x-8' : ''}`}>
                 {g.lines.map((l) =>
                   typeof l === 'string' ? (
                     <li class="grid grid-cols-[0.75rem_1fr]"><span aria-hidden="true">-</span><span set:html={rich(l)} /></li>
-                  ) : 'clip' in l ? (
-                    // Line with its own clip right below it (Robot Vision and AI team projects, PI 2026-12-14).
-                    <li class="grid grid-cols-[0.75rem_1fr]">
-                      <span aria-hidden="true">-</span>
-                      <div>
-                        <span set:html={rich(l.text)} />
-                        <figure class="mt-2 mb-2 max-w-[38.25rem]">
-                          <div class="overflow-hidden rounded-lg bg-black" style={`aspect-ratio:${l.ratio}`}><Video name={`cv/${l.clip}`} alt={l.alt} /></div>
-                        </figure>
-                      </div>
-                    </li>
                   ) : (
                     <li class="grid grid-cols-[0.75rem_1fr]">
                       <span aria-hidden="true">-</span>
@@ -111,7 +101,38 @@ const personJsonLd = {
                     </li>
                   ),
                 )}
-              </ul>
+              </ul>}
+              {g.courses.length > 0 && (
+                // Course cards, two per row (PI 2026-12-14). Every card has a 16:9 media box; a course with two clips spans the row,
+                // a course without media shows a placeholder block so cards in a row match. Grid capped at max-w-3xl (PI 2026-12-14).
+                <div class="mt-3 grid max-w-3xl gap-5 md:grid-cols-2">
+                  {g.courses.map((co) => (
+                    <div class={`flex flex-col rounded-lg p-3 ${c.sub} ${co.media.length > 1 ? 'md:col-span-2' : ''}`}>
+                      <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                        {/* Term in regular blue type, course name in the plain heading color (PI 2026-12-14). */}
+                        <span class={`rounded-full px-2 py-0.5 text-sm ${c.badge}`}>{co.term}</span>
+                        <b class={`text-base leading-snug ${c.strong}`}>{co.name}</b>
+                      </p>
+                      <div class={`mt-3 grid gap-3 ${co.media.length > 1 ? 'grid-cols-2' : ''}`}>
+                        {co.media.length === 0 ? (
+                          <div class={`grid aspect-video place-items-center rounded-lg ${c.placeholder}`} aria-hidden="true">
+                            <svg class="h-10 w-10 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>
+                          </div>
+                        ) : co.media.map((m) => m.kind === 'video' ? (
+                          <figure class="min-w-0">
+                            <div class="aspect-video overflow-hidden rounded-lg bg-black"><Video name={`cv/${m.src}`} alt={m.alt} class="object-contain!" /></div>
+                            {co.media.length > 1 && <figcaption class={`mt-1 text-xs ${c.faint}`}>{m.alt}</figcaption>}
+                          </figure>
+                        ) : (
+                          <div class="aspect-video overflow-hidden rounded-lg bg-black">
+                            <iframe src={`https://www.youtube-nocookie.com/embed/${m.src}`} title={m.alt} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="h-full w-full"></iframe>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
               {g.media.length > 0 && (
                 // Two or more clips sit side by side in equal columns (2/3 of max-w-4xl, PI 2026-11-09), indented to the line text after "-"; other media keep their own sizes.
                 <div class={g.media.length > 1 && g.media.every((m) => m.kind === 'video')

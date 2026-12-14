@@ -108,12 +108,17 @@ const cv = defineCollection({
         title: z.string(),
         period: z.string().optional(),
         columns: z.boolean().default(false),
-        // A line may carry a clip shown right under it (public/media/cv/<clip>.mp4 + .webp; ratio is the CSS aspect ratio, e.g. 32/11).
-        lines: z.array(z.union([
-          z.string(),
-          z.object({ text: z.string(), icon: z.string() }),
-          z.object({ text: z.string(), clip: z.string(), alt: z.string(), ratio: z.string() }),
-        ])),
+        lines: z.array(z.union([z.string(), z.object({ text: z.string(), icon: z.string() })])).default([]),
+        // Lectures: one card per course with optional clips (public/media/cv/) or a YouTube id (PI 2026-12-14).
+        courses: z
+          .array(
+            z.object({
+              term: z.string(),
+              name: z.string(),
+              media: z.array(z.object({ kind: z.enum(['video', 'youtube']), src: z.string(), alt: z.string() })).default([]),
+            }),
+          )
+          .default([]),
         media: z
           .array(
             z.object({

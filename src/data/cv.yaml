@@ -100,19 +100,28 @@
 - id: lectures
   order: 4
   title: Lectures
+  # One card per course, two per row on wide screens (PI 2026-12-14). A course without a clip gets a placeholder block of the same size.
+  # Robot Vision and AI clip: 2026 team project final presentation, 4_수업/2학기_로봇비전및AI/team project/2026/최종발표_GIF/final_presentation_3topics-ezgif.com-crop.gif.
   groups:
     - title: Graduate Courses
-      lines:
-        - (Spring) **Optimal Control and Reinforcement Learning-Based Control for Autonomous Robots and Driving**
-      media:
-        - { kind: video, src: lecture_raytold, alt: "RAY-TOLD (CELOS Lab)", size: wide }
-        - { kind: video, src: lecture_spider, alt: "Spider 30 (Diden Robotics)", size: wide }
+      courses:
+        - term: Spring
+          name: Optimal Control and Reinforcement Learning-Based Control for Autonomous Robots and Driving
+          media:
+            - { kind: video, src: lecture_raytold, alt: "RAY-TOLD (CELOS Lab)" }
+            - { kind: video, src: lecture_spider, alt: "Spider 30 (Diden Robotics)" }
     - title: Undergraduate Courses
-      lines:
-        - (Spring) **Robotics (w/ Canon Korea)**
-        - (Spring) **Control Systems Modeling**
-        # Clip: 2026 team project final presentation (3 topics), from 4_수업/2학기_로봇비전및AI/team project/2026/최종발표_GIF (PI 2026-12-14).
-        - { text: "(Fall) **Robot Vision and AI**", clip: lecture_robotvision, alt: "Robot Vision and AI, 2026 team projects: humanoid grasping, mobile robot navigation, perception", ratio: 32/11 }
-        - (Fall) **Linear Algebra**
-      media:
-        - { kind: youtube, src: OMuBDbv4mT8, alt: "Robotics (w/ Canon Korea) course video", size: wide }
+      courses:
+        # Fall courses first (PI 2026-12-14).
+        - term: Fall
+          name: Robot Vision and AI
+          media:
+            - { kind: video, src: lecture_robotvision, alt: "2026 team projects: humanoid grasping, mobile robot navigation, perception" }
+        - term: Fall
+          name: Linear Algebra
+        - term: Spring
+          name: Robotics (w/ Canon Korea)
+          media:
+            - { kind: youtube, src: OMuBDbv4mT8, alt: "Robotics (w/ Canon Korea) course video" }
+        - term: Spring
+          name: Control Systems Modeling

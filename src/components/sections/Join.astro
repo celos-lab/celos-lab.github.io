@@ -18,7 +18,8 @@ import { rich } from '../../lib/emph';
           {[t('join.item.1'), t('join.item.2'), t('join.item.3')].map((x) => <li>- {x}</li>)}
         </ul>
       </div>
-      <div class="flex flex-col gap-3 text-center">
+      {/* Buttons fit their text (the column is as wide as the longer label, so both stay equal width) instead of filling the phone width (PI 2026-12-14). */}
+      <div class="flex w-fit flex-col gap-3 text-center">
           <a href={joinForm.ko} lang="ko" class="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-brand-black shadow-[0_4px_0_rgb(0_0_0/0.35),0_8px_16px_rgb(0_0_0/0.3)] transition hover:-translate-y-0.5 hover:bg-accent-soft hover:text-white active:translate-y-0.5 active:shadow-[0_1px_0_rgb(0_0_0/0.35)]">{t('join.cta.ko')} →</a>
           <a href={joinForm.en} class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_0_rgb(0_0_0/0.35),0_8px_16px_rgb(0_0_0/0.3)] transition hover:-translate-y-0.5 hover:bg-accent-deep active:translate-y-0.5 active:shadow-[0_1px_0_rgb(0_0_0/0.35)]">{t('join.cta.en')} →</a>
       </div>

@@ -104,8 +104,8 @@ const personJsonLd = {
               </ul>}
               {g.courses.length > 0 && (
                 // Course cards, two per row (PI 2026-12-14). Every card has a 16:9 media box; a course with two clips spans the row,
-                // a course without media shows a placeholder block so cards in a row match. Grid capped at max-w-3xl (PI 2026-12-14).
-                <div class="mt-3 grid max-w-3xl gap-5 md:grid-cols-2">
+                // a course without media shows a placeholder block so cards in a row match. Grid capped at max-w-3xl and indented under the ■ title (PI 2026-12-14).
+                <div class="mt-3 grid max-w-3xl gap-5 pl-5 md:grid-cols-2">
                   {g.courses.map((co) => (
                     <div class={`flex flex-col rounded-lg p-3 ${c.sub} ${co.media.length > 1 ? 'md:col-span-2' : ''}`}>
                       <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">

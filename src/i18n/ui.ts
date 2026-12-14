@@ -17,10 +17,9 @@ export const ui = {
   'hero.school': 'School of Electrical Engineering',
   'hero.title': 'Learning-based optimal control for autonomous systems',
   'about.label': 'About CELOS',
+  // English and Korean merged: each underlined phrase is followed by its Korean meaning in parentheses (PI 2026-12-14).
   'about.body':
-    'The CELOS Lab. conducts research on __learning-based optimal control and estimation__, covering the __control of autonomous vehicles/robots__, and the __sensor fusion system__ used in autonomous systems, such as Radar/LiDAR/Camera/IMU.',
-  'about.bodyKo':
-    'CELOS 연구실은 __학습 기반 최적 제어 및 추정을 연구__합니다. __자율주행차량과 자율로봇의 제어__ 뿐만 아니라, 자율시스템에 들어가는 Radar, LiDAR, Camera, IMU 등의 __다양한 센서를 융합한 시스템을 설계__합니다.',
+    'The CELOS Lab. conducts research on __learning-based optimal control and estimation__ (학습 기반 최적 제어 및 추정), covering the __control of autonomous vehicles/robots__ (자율주행차량/자율로봇 제어), and the __sensor fusion system__ (센서 융합 시스템) used in autonomous systems, such as Radar/LiDAR/Camera/IMU.',
   'about.keywords': 'Keywords',
   'about.pi': 'Principal Investigator',
   'about.welcome': 'Welcome to the CELOS Laboratory!',

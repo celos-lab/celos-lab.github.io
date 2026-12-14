@@ -16,8 +16,8 @@ const keywords = [
   <article id="about-celos" class="card-b rich grid gap-5 rounded-xl border border-white/10 p-5 sm:p-6 md:grid-cols-[3fr_2fr] md:gap-8">
     {/* Body only, no title; English underlined like the Korean (PI 2026-12-13). */}
     <div>
-      <p class="text-sm leading-relaxed text-white/85 sm:text-base" set:html={`● ${rich(t('about.body'))}`} />
-      <p lang="ko" class="mt-2.5 text-sm leading-relaxed text-white/85 sm:text-base" set:html={`● ${rich(t('about.bodyKo'))}`} />
+      {/* One merged English/Korean paragraph, so the type is a step larger than the former two paragraphs (PI 2026-12-14). */}
+      <p class="text-[1.0625rem] leading-relaxed text-white/90 sm:text-lg lg:text-xl" set:html={`● ${rich(t('about.body'))}`} />
     </div>
     <div class="md:border-l md:border-white/15 md:pl-8">
       <p class="text-xs font-bold text-white/60 sm:text-sm">[{t('about.keywords')}]</p>

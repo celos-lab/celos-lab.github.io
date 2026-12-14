@@ -12,7 +12,8 @@
     - title: Assistant Professor
       period: 09/2025 - Current
       lines:
-        - School of Electrical Engineering, Department of Mechanical Engineering (joint appointment), Hanyang University ERICA
+        - School of Electrical Engineering, Department of Mechanical Engineering (joint appointment)
+        - Hanyang University ERICA, Ansan
       media:
         - { kind: image, src: hanyang_logo, alt: Hanyang University, size: markLg }
     - title: Staff Engineer
@@ -110,7 +111,8 @@
       lines:
         - (Spring) **Robotics (w/ Canon Korea)**
         - (Spring) **Control Systems Modeling**
-        - (Fall) Robot Vision and AI
+        # Clip: 2026 team project final presentation (3 topics), from 4_수업/2학기_로봇비전및AI/team project/2026/최종발표_GIF (PI 2026-12-14).
+        - { text: "(Fall) **Robot Vision and AI**", clip: lecture_robotvision, alt: "Robot Vision and AI, 2026 team projects: humanoid grasping, mobile robot navigation, perception", ratio: 32/11 }
         - (Fall) **Linear Algebra**
       media:
         - { kind: youtube, src: OMuBDbv4mT8, alt: "Robotics (w/ Canon Korea) course video", size: wide }

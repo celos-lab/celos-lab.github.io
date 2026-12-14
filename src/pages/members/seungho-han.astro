@@ -11,14 +11,16 @@ import { rich } from '../../lib/emph';
 const pi = (await getEntry('members', 'seungho-han'))!.data;
 const sections = (await getCollection('cv')).sort((a, b) => a.data.order - b.data.order);
 const talks = (await getCollection('talks')).sort((a, b) => a.data.order - b.data.order);
+// Order WoS, ORCID, LinkedIn, YouTube; Google Scholar button removed (PI 2026-12-14). WoS shows once links.wos is set.
 const profile = [
+  { label: 'WoS', href: links.wos, icon: 'wos' },
   { label: 'ORCID', href: links.orcid, icon: 'orcid' },
   { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' },
-  { label: 'Google Scholar', href: links.scholar, icon: 'scholar' },
   { label: 'YouTube (CELOS Lab)', href: links.youtube, icon: 'youtube' },
-] as const;
+].filter((p) => p.href) as { label: string; href: string; icon: 'wos' | 'orcid' | 'linkedin' | 'youtube' }[];
 // mark: affiliation logos under a CV entry (Hanyang, KAIST), a bit taller than the Samsung wordmark because they carry an emblem or a second line (PI 2026-12-10).
 const mediaSize = { logo: 'h-10 w-auto', tiny: 'h-5 w-auto', mark: 'h-6 w-auto dark:rounded dark:bg-white dark:p-0.5', markLg: 'h-7 w-auto dark:rounded dark:bg-white dark:p-0.5', small: 'w-56 rounded-lg', wide: 'w-full max-w-md rounded-lg' };
+// Group titles (■) are text-lg and Lectures lines text-base; all media are indented to the text after "-" (PI 2026-12-14).
 // Class sets for the light and dark CV bands.
 const tone = {
   light: { band: '', card: 'rounded-xl border border-line bg-surface shadow-sm', head: 'text-brand-black', text: 'text-ink/85', faint: 'text-faint', strong: 'text-brand-black!' },
@@ -35,7 +37,7 @@ const personJsonLd = {
   image: new URL(`/media/people/${pi.photo}.webp`, Astro.site).href,
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Hanyang University' },
   alumniOf: ['KAIST', 'Hanyang University'],
-  sameAs: [links.orcid, links.linkedin, links.scholar],
+  sameAs: [links.wos, links.orcid, links.linkedin, links.scholar].filter(Boolean),
 };
 ---
 
@@ -49,7 +51,6 @@ const personJsonLd = {
         <div>
           <p class="label">{t('about.pi')}</p>
           <h1 class="mt-1 text-3xl leading-[1.05] font-extrabold tracking-tight text-white lg:text-4xl">{t('cv.title')} <span lang="ko" class="text-lg font-semibold text-white/70 lg:text-xl">({pi.name.ko})</span></h1>
-          <p class="mt-2 text-sm text-white/80 sm:text-base">{t('about.pi.title')}</p>
           <dl class="mt-4 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
             <div><dt class="text-white/55">Email</dt><dd><a class="font-medium hover:underline" href={`mailto:${links.email}`}>{links.email}</a></dd></div>
             <div><dt class="text-white/55">{t('about.office')}</dt><dd class="font-medium">{t('about.office.value')}</dd></div>
@@ -77,18 +78,29 @@ const personJsonLd = {
     <section class={c.band}>
     <div class="mx-auto max-w-5xl px-5 py-8 sm:px-8 lg:py-12">
       <article class={`rich rich-blue p-5 sm:p-7 ${c.card}`}>
-        <h2 class="bar">{sec.data.title}</h2>
+        <h2 class="bar text-[1.375rem]! sm:text-2xl!">{sec.data.title}</h2>
         <div class="mt-5 grid gap-5">
           {sec.data.groups.map((g) => (
             <div>
               <div class="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 class={`font-bold ${c.head}`}>■ {g.title}</h3>
+                <h3 class={`text-lg font-bold ${c.head}`}>■ {g.title}</h3>
                 {g.period && <p class={`font-mono text-xs ${c.faint}`}>{g.period}</p>}
               </div>
-              <ul class={`mt-1.5 grid gap-1 text-sm ${c.text} ${g.columns ? 'md:grid-cols-2 md:gap-x-8' : ''}`}>
+              <ul class={`mt-1.5 grid gap-1 ${sec.id === 'lectures' ? 'text-base' : 'text-sm'} ${c.text} ${g.columns ? 'md:grid-cols-2 md:gap-x-8' : ''}`}>
                 {g.lines.map((l) =>
                   typeof l === 'string' ? (
                     <li class="grid grid-cols-[0.75rem_1fr]"><span aria-hidden="true">-</span><span set:html={rich(l)} /></li>
+                  ) : 'clip' in l ? (
+                    // Line with its own clip right below it (Robot Vision and AI team projects, PI 2026-12-14).
+                    <li class="grid grid-cols-[0.75rem_1fr]">
+                      <span aria-hidden="true">-</span>
+                      <div>
+                        <span set:html={rich(l.text)} />
+                        <figure class="mt-2 mb-2 max-w-[38.25rem]">
+                          <div class="overflow-hidden rounded-lg bg-black" style={`aspect-ratio:${l.ratio}`}><Video name={`cv/${l.clip}`} alt={l.alt} /></div>
+                        </figure>
+                      </div>
+                    </li>
                   ) : (
                     <li class="grid grid-cols-[0.75rem_1fr]">
                       <span aria-hidden="true">-</span>
@@ -104,7 +116,7 @@ const personJsonLd = {
                 // Two or more clips sit side by side in equal columns (2/3 of max-w-4xl, PI 2026-11-09), indented to the line text after "-"; other media keep their own sizes.
                 <div class={g.media.length > 1 && g.media.every((m) => m.kind === 'video')
                   ? 'mt-3 grid max-w-[38.25rem] grid-cols-2 gap-3 pl-3 sm:gap-4'
-                  : `flex flex-wrap items-end gap-4 ${g.media.every((m) => m.kind === 'image' && (m.size === 'tiny' || m.size === 'mark' || m.size === 'markLg')) ? 'mt-1.5 pl-3' : 'mt-3'}`}>
+                  : `flex flex-wrap items-end gap-4 ${g.media.every((m) => m.kind === 'image' && (m.size === 'tiny' || m.size === 'mark' || m.size === 'markLg')) ? 'mt-1.5 pl-3' : 'mt-3 pl-3'}`}>
                   {g.media.map((m) =>
                     m.kind === 'image' ? (
                       <img src={`/media/cv/${m.src}.webp`} alt={m.alt} class={mediaSize[m.size]} loading="lazy" />
@@ -133,7 +145,7 @@ const personJsonLd = {
 
           {sec.id === 'academic' && (
             <div>
-              <h3 class={`font-bold ${c.head}`}>■ {t('cv.talks')}</h3>
+              <h3 class={`text-lg font-bold ${c.head}`}>■ {t('cv.talks')}</h3>
               <ol class={`mt-1.5 grid gap-1.5 text-sm ${c.text}`}>
                 {talks.map((k, n) => (
                   <li class="grid grid-cols-[1.75rem_1fr]">

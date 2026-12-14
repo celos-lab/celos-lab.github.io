@@ -88,6 +88,8 @@ export const joinForm = {
 
 export const links = {
   cv: '/members/seungho-han/',
+  // Web of Science researcher profile: from the PI (2026-12-14). Non-subscribers see a limited free view.
+  wos: 'https://www.webofscience.com/wos/author/record/POU-0264-2026',
   orcid: 'https://orcid.org/0000-0002-6821-326X',
   scholar: 'https://scholar.google.co.kr/citations?user=9Npz-lkAAAAJ&hl=ko',
   linkedin: 'https://www.linkedin.com/in/seungho-han-sk/',

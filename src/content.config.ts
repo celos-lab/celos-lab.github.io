@@ -108,7 +108,12 @@ const cv = defineCollection({
         title: z.string(),
         period: z.string().optional(),
         columns: z.boolean().default(false),
-        lines: z.array(z.union([z.string(), z.object({ text: z.string(), icon: z.string() })])),
+        // A line may carry a clip shown right under it (public/media/cv/<clip>.mp4 + .webp; ratio is the CSS aspect ratio, e.g. 32/11).
+        lines: z.array(z.union([
+          z.string(),
+          z.object({ text: z.string(), icon: z.string() }),
+          z.object({ text: z.string(), clip: z.string(), alt: z.string(), ratio: z.string() }),
+        ])),
         media: z
           .array(
             z.object({

@@ -15,7 +15,7 @@ const history = (await getCollection('history')).sort((a, b) => a.data.order - b
     <SectionHeading title={t('research.title')} />
 
     <!-- Three topic rows, each its own card (PI 2026-12-13). -->
-    <div class="mt-6 grid gap-5">
+    <div class="mt-6 grid gap-7 lg:gap-9">
       <TopicBlock topic={t1} />
       <TopicBlock topic={t2} />
       <TopicBlock topic={t3} />

@@ -2,16 +2,8 @@
 # Budgets are not published on the site (PI decision 2026-11-09); amounts stay in projects.md.
 # logo: file in public/media/logos/ (ministry logo, not the managing agency; PI decision 2026-12-07).
 # Logos: MSS MI download (mss.go.kr MI소개, 혼합_세로1, 2026-12-20); MOE MI download (혼합 상하2), MSIT MI page (msit.go.kr mId=141, 혼합 상하), Gyeonggi site header (2026-12-07); KERI logo with the Korean name from kharn.kr article no=31187 (PI choice 2026-12-07).
-- id: kerica-2
-  order: 1
-  period: 2027.01 - 2029.12
-  title: "(KERICA) Development of Core Technologies for Active Hypothesis Testing-Driven Autonomous Observation of Biological States"
-  titleKo: (KERICA) 능동적 가설검증 기반 자율관측형 생체상태 확인 핵심기술 개발
-  agency: Korea Electrotechnology Research Institute (KERI)
-  agencyKo: 한국전기연구원
-  logo: keri
 - id: dcp-cold-humanoid
-  order: 2
+  order: 1
   period: 2026.12 - 2029.11
   # Added 2026-12-20 (projects.md 11_2604_인덱스헬퍼_DCP, 진행/Y, 집체협약 완료). Amount and proposal content stay private.
   title: Development of Mobile Humanoid Technology for Autonomous Operation in Low-Temperature Environments
@@ -19,6 +11,14 @@
   agency: Ministry of SMEs and Startups (TIPA)
   agencyKo: 중소벤처기업부(중소기업기술정보진흥원)
   logo: mss
+- id: kerica-2
+  order: 2
+  period: 2027.01 - 2029.12
+  title: "(KERICA) Development of Core Technologies for Active Hypothesis Testing-Driven Autonomous Observation of Biological States"
+  titleKo: (KERICA) 능동적 가설검증 기반 자율관측형 생체상태 확인 핵심기술 개발
+  agency: Korea Electrotechnology Research Institute (KERI)
+  agencyKo: 한국전기연구원
+  logo: keri
 - id: erica-anchor-grant-1-5
   order: 3
   period: 2026.12 - 2027.01

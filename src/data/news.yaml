@@ -2,6 +2,11 @@
 # Wrap key words in **double asterisks**; they are shown in bold blue in the news table.
 # Encouragement awards (장려상) go only to awards.yaml, not here (PI decision 2026-12-02).
 # titleKo (optional) is shown under the English line, only where Korean adds information.
+- id: 2026-12-dcp
+  date: 2026-12-16
+  tag: Grant
+  title: Selected for the **Deep-Tech Challenge Project (DCP)**, Ministry of SMEs and Startups, mobile humanoids for autonomous work in low-temperature environments
+  titleKo: 중소벤처기업부 **딥테크 챌린지 프로젝트(DCP)** 선정, 저온 환경 자율작업 모바일 휴머노이드
 - id: 2026-10-national-scholarship
   date: 2026-10-16
   tag: Award

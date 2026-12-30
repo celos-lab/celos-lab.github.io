@@ -35,7 +35,7 @@
   titleKo: 개인기초연구사업 우수연구 핵심연구(기본연구B)
   agency: Ministry of Science and ICT (NRF)
   agencyKo: 과학기술정보통신부(한국연구재단)
-  # NRF logo instead of the MSIT one (PI 2026-12-30); from the nrf.re.kr site header (logo.svg).
+  # NRF logo instead of the MSIT one (PI 2026-12-30): stacked form with the English name, image link chosen by the PI (hellot.net article 64521).
   logo: nrf
 - id: gpu-wlr
   order: 5
